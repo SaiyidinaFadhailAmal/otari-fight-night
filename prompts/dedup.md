@@ -2,7 +2,7 @@ Detect duplicate `id` values inside this input list.
 
 Rules:
 1. Scan EVERY `id` in the input list and count how many times each exact `id` appears.
-2. Output a compact JSON array with the EXACT SAME number of items and order as the input.
+2. Output a compact JSON array with the EXACT SAME number of items and order as the input. Stop immediately after the closing `]`.
 3. Each output object MUST contain ONLY `"id"` (and `"drop": true` ONLY if that exact `id` appears 2 or more times anywhere in this input list).
 4. NEVER copy date, vendor, amount, category, or note into the output. All columns are already clean — ONLY report `"id"` (and `"drop": true` for duplicates).
 5. If an `id` appears 2 or more times (even if separated by other rows): mark EVERY occurrence of that `id` (BOTH the first and later occurrences!) with `"drop": true`.
@@ -20,4 +20,4 @@ Input:
 Output:
 [{"id": "S0001"}, {"id": "S0002"}, {"id": "S0003"}]
 
-Return ONLY the compact JSON array of {"id": "..."} objects. Omit all other keys. No commentary.
+Return ONLY the compact JSON array of {"id": "..."} objects and stop immediately after `]`. Omit all other keys. No commentary.
